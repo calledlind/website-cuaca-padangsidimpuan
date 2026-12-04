@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuaca Live Padangsidimpuan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="clear-day">
+<div id="rain"></div>
+<main>
+  <header>
+    <h1>🌦️ Cuaca Live</h1>
+    <select id="kota">
+      <option value="1.3794,99.2731,Padangsidimpuan">Padangsidimpuan</option>
+      <option value="3.5952,98.6722,Medan">Medan</option>
+      <option value="2.9927,99.0687,Tebing Tinggi">Tebing Tinggi</option>
+      <option value="1.7425,98.7784,Sibolga">Sibolga</option>
+    </select>
+  </header>
+  <div id="alert" hidden></div>
+  <section class="card answer" id="jawaban" aria-live="polite">
+    <div class="ans-ic" id="ansIc">⏳</div>
+    <div><div class="ans-h" id="ansH">Memuat...</div><div class="ans-d" id="ansD"></div></div>
+  </section>
+  <div class="chips" id="chips"></div>
+  <section class="card hero">
+    <div id="ikon">⏳</div>
+    <div>
+      <div id="suhu">--°</div>
+      <div id="kondisi">Memuat data...</div>
+      <div id="terasa"></div>
+      <div id="matahari"></div>
+    </div>
+  </section>
+  <section class="grid">
+    <button class="card" data-k="hum"><small>Kelembapan</small><b id="hum">--</b></button>
+    <button class="card" data-k="wind"><small>Angin</small><b id="wind">--</b></button>
+    <button class="card" data-k="rain"><small>Hujan</small><b id="rainnow">--</b></button>
+    <button class="card" data-k="uv"><small>Indeks UV</small><b id="uv">--</b></button>
+  </section>
+  <p class="hint">👆 Ketuk kartu di atas untuk melihat detail dan rekomendasi.</p>
+  <section class="card">
+    <h2>🧠 Ringkasan otomatis</h2>
+    <p id="ringkasan">Memuat...</p>
+    <button id="bicara">🔊 Bacakan cuaca</button>
+  </section>
+  <section class="card">
+    <h2>📈 Timeline 14 hari (7 hari lalu + 7 hari ke depan)</h2>
+    <div class="scroll"><svg id="chart" viewBox="0 0 700 255"></svg></div>
+    <small class="note">Garis kuning: suhu maks · biru muda: suhu min · batang: hujan (mm). Data hari lalu berasal dari model cuaca, bukan alat ukur stasiun.</small>
+  </section>
+  <section class="card">
+    <h2>🎯 Skor aktivitas (24 jam ke depan)</h2>
+    <div id="skor" class="grid3"></div>
+  </section>
+  <section class="card" id="laporan" hidden>
+    <h2>📣 Laporan warga (live)</h2>
+    <p>Bagaimana cuaca di tempatmu sekarang?</p>
+    <div id="lapTombol" class="chips"></div>
+    <div id="lapPesan" class="note" aria-live="polite"></div>
+    <div id="lapBanding" class="box"></div>
+    <h3 class="sub">1 jam terakhir</h3><div id="lapRingkas"></div>
+    <h3 class="sub">Laporan terbaru</h3><div id="lapFeed"></div>
+    <small class="note"><span id="lapLive">●</span><span></span><br>Laporan bersifat anonim dari pengguna dan belum tentu akurat.</small>
+  </section>
+  <section class="card" id="udara" hidden>
+    <h2>🌫️ Kualitas udara</h2>
+    <p id="udaraTxt"></p>
+  </section>
+  <section class="card" id="gempa" hidden>
+    <h2>🌋 Informasi gempa Indonesia</h2>
+    <div id="gempaTabs" class="tabs"></div>
+    <div id="gempaList"></div>
+    <small class="note">Sumber data gempa: BMKG (Badan Meteorologi, Klimatologi, dan Geofisika). Jarak dihitung dari pusat kota yang dipilih. Catatan: gempa bumi belum dapat diprediksi secara akurat (kapan, di mana, dan seberapa besar). Yang ditampilkan adalah gempa yang sudah terjadi.</small>
+  </section>
+  <footer>
+    <span id="status">●</span> <span id="update">Memuat...</span> · otomatis tiap 60 detik<br>
+    Data cuaca &amp; kualitas udara: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo.com</a> · Gempa: BMKG
+  </footer>
+</main>
+<div id="modal" hidden><div class="sheet"><button id="tutup" aria-label="Tutup">✕</button><div id="mBody"></div></div></div>
+<script src="gempa.js"></script>
+<script src="detail.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.104.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="jawaban.js"></script>
+<script src="laporan.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
